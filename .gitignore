@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.log
+*.pt
+*.pem
+*.db3
+*.bag
+deep_robotics_model/
+m20_sim_out/
+logs/

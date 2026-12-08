@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recon Robot Dashboard</title><link rel="stylesheet" href="/web/style.css"></head><body>
+<header><h1>Recon Robot · Mission Dashboard</h1><span class="sub">ROS 2 · Gazebo SIL</span>
+<nav><a href="/third" target="_blank">Third display ↗</a><a href="/vr" target="_blank">360 / VR viewer ↗</a></nav>
+<div class="chips"><span class="chip" id="cLink">link <b>…</b></span><span class="chip">controller <b id="cCtl">–</b></span><span class="chip">survey <b id="cSur">idle</b></span></div></header>
+<main>
+<section class="kpis" id="kpis"></section>
+<section class="card"><h2>Room map board <span class="r pill" id="hover">move over map</span></h2>
+<div id="mapwrap"><canvas id="map"></canvas></div>
+<div class="tools">
+<label><input type="checkbox" id="lRef" checked>reference map</label><label><input type="checkbox" id="lLid" checked>lidar map</label>
+<label><input type="checkbox" id="lScan" checked>live scan</label><label><input type="checkbox" id="lPath" checked>path</label>
+<label><input type="checkbox" id="lPeople" checked>people</label><label><input type="checkbox" id="lLoc" checked>places</label>
+<label><input type="checkbox" id="lPlan" checked>nav plan</label><label><input type="checkbox" id="lGrid" checked>grid</label></div>
+<div class="row"><button class="p" id="bSurvey">▶ Survey room</button><button id="bStop">■ Stop</button><button id="bSave">💾 Save lidar map</button><button id="bReset" class="w">Reset lidar map</button></div>
+<div class="row"><input id="sayBox" placeholder="Tell the robot: explore · go to door · follow me · patrol · go home · save place kitchen · stop" style="flex:1;min-width:200px;padding:8px;border-radius:6px;border:1px solid #26313c;background:#0b0f14;color:inherit"><button class="p" id="bSay">Send</button><button id="bFollow">Follow me</button><button id="bHome">Home</button></div>
+<div class="sel" id="selInfo">Click the map to select a point.</div>
+<div class="row"><input id="locName" placeholder="Place name (e.g. Door A)" style="flex:1;min-width:140px">
+<select id="locCat"><option>room</option><option>door</option><option>hazard</option><option>target</option><option>charging</option><option>place</option></select>
+<button class="p" id="bAdd">Mark place</button><button id="bGo">Go here</button></div></section>
+<section style="display:grid;gap:14px;align-content:start;min-width:0">
+<div class="card"><h2>External camera · person detection <span class="r pill" id="fpsO"></span></h2><img class="feed" data-live="overhead" alt="overhead"></div>
+<div class="card"><h2>Robot 360° camera (4 cameras stitched) <span class="r pill" id="fpsP"></span></h2><img class="feed" data-live="pano" alt="360"></div>
+<div class="card"><h2>Thermal (simulated) · radar range</h2><div class="two"><img class="feed" data-live="thermal" alt="thermal"><div id="radar" class="kpi" style="display:flex;flex-direction:column;justify-content:center"><div class="l">nearest person (360 cam)</div><div class="v" id="radarV">–</div><div class="s" id="radarS"></div></div></div></div>
+</section>
+<section class="card"><h2>Brain analysis <span class="r pill" id="anTag"></span></h2><div id="anBox"></div></section>
+<section class="card"><h2>People (tracks)</h2><table><thead><tr><th>ID</th><th>State</th><th>x</th><th>y</th><th>speed</th></tr></thead><tbody id="tbPeople"></tbody></table>
+<h2 style="margin-top:12px">Detections from robot 360° camera</h2><table><thead><tr><th>Bearing</th><th>Range</th><th>Conf</th></tr></thead><tbody id="tbDet"></tbody></table></section>
+<section class="card"><h2>Saved places <span class="r"><a href="/api/locations.csv" style="color:var(--acc)">export CSV</a></span></h2>
+<table><thead><tr><th>Name</th><th>Type</th><th>x, y (m)</th><th></th></tr></thead><tbody id="tbLoc"></tbody></table></section>
+<section class="card"><h2>Trial results</h2><div id="trials" class="pill">No trial results found yet. Run <code>bash ~/batch.sh</code>.</div></section>
+<section class="card"><h2>Event log</h2><div id="events"></div></section>
+</main><script src="/web/app.js"></script></body></html>

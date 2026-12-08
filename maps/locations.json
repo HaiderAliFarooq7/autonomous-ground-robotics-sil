@@ -1,0 +1,29 @@
+[
+ {
+  "id": 590244569,
+  "name": "Ahad Place",
+  "category": "place",
+  "x": 3.97,
+  "y": 0.98,
+  "note": "",
+  "created": "2026-11-25 12:04"
+ },
+ {
+  "id": 590244570,
+  "name": "start",
+  "category": "place",
+  "x": -3.6,
+  "y": 0.59,
+  "note": "saved by command",
+  "created": "2026-11-25 17:47:52"
+ },
+ {
+  "id": 590244571,
+  "name": "start",
+  "category": "place",
+  "x": -3.6,
+  "y": 0.59,
+  "note": "saved by command",
+  "created": "2026-11-25 17:48:26"
+ }
+]

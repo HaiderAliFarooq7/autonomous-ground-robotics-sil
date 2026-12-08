@@ -1,0 +1,153 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="camera_world">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+    <gravity>0 0 -9.8</gravity>
+    <scene><ambient>0.8 0.8 0.8 1</ambient><background>0.6 0.75 0.9 1</background><shadows>false</shadows></scene>
+    <light type="directional" name="sun"><cast_shadows>false</cast_shadows><pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.2 0.2 0.2 1</specular><direction>-0.5 0.1 -0.9</direction></light>
+    <light type="directional" name="sun2"><cast_shadows>false</cast_shadows><pose>0 0 10 0 0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse><specular>0 0 0 1</specular><direction>0.5 -0.1 -0.9</direction></light>
+
+    <model name="ground_plane"><static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>60 40</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>60 40</size></plane></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- my_locality: outer boundary + 5 inner room dividers (SIL paper ch.5) -->
+    <model name="my_locality"><static>true</static>
+      <link name="wall_0">
+        <pose>4.500 0.000 1.25 0 0 -1.5708</pose>
+        <collision name="c"><geometry><box><size>8.150 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>8.150 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="wall_1">
+        <pose>-7.750 4.000 1.25 0 0 3.1416</pose>
+        <collision name="c"><geometry><box><size>24.650 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>24.650 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="wall_2">
+        <pose>-20.000 0.000 1.25 0 0 -1.5708</pose>
+        <collision name="c"><geometry><box><size>8.150 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>8.150 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="wall_3">
+        <pose>-7.750 -4.000 1.25 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>24.650 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>24.650 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="wall_4">
+        <pose>-5.000 0.750 1.25 0 0 -1.5708</pose>
+        <collision name="c"><geometry><box><size>6.650 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.650 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="wall_5">
+        <pose>-1.400 -2.500 1.25 0 0 0.0000</pose>
+        <collision name="c"><geometry><box><size>7.350 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>7.350 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="wall_6">
+        <pose>2.200 -0.300 1.25 0 0 1.5708</pose>
+        <collision name="c"><geometry><box><size>4.550 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.550 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="wall_7">
+        <pose>0.100 1.900 1.25 0 0 3.1416</pose>
+        <collision name="c"><geometry><box><size>4.350 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>4.350 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="wall_8">
+        <pose>-2.000 0.450 1.25 0 0 -1.5708</pose>
+        <collision name="c"><geometry><box><size>3.050 0.15 2.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>3.050 0.15 2.5</size></box></geometry>
+          <material><ambient>0.6 0.28 0.22 1</ambient><diffuse>0.6 0.28 0.22 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- standing person kept for old scripts (person_target) -->
+    <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
+      <name>person_target</name><pose>-16 -2.5 0 0 0 0.8</pose></include>
+
+    <!-- moving people (driven by move_people.py) -->
+    <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
+      <name>person_walker</name><pose>-14 3.32 0 0 0 -1.57</pose></include>
+    <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
+      <name>person_runner</name><pose>-19 -1.5 0 0 0 0</pose></include>
+    <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
+      <name>person_stayer</name><pose>-11 2.5 0 0 0 0</pose></include>
+
+    <!-- fixed overhead surveillance camera (paper listing 5.4) -->
+    <model name="fixed_camera"><static>true</static><pose>-5.37 0.5 2.45 0 0 -3.25</pose>
+      <link name="camera_link">
+        <sensor name="camera_sensor" type="camera">
+          <always_on>true</always_on><update_rate>30</update_rate><visualize>true</visualize>
+          <topic>surveillance_camera/image_raw</topic>
+          <camera><horizontal_fov>1.047</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>100</far></clip></camera>
+        </sensor>
+      </link>
+    </model>
+
+    <!-- CV rig (unchanged topics/orientations), moved into the open hall -->
+    <model name="camera_stand"><static>true</static><pose>-9 0 1.2 0 0 0</pose>
+      <link name="link"><pose>0 0 0 0 0 0</pose>
+        <sensor name="camera_stand_sensor" type="camera"><pose>0 0 0 0 0 0</pose>
+          <always_on>true</always_on><update_rate>10</update_rate><visualize>true</visualize><topic>camera/image_raw</topic>
+          <camera><horizontal_fov>1.396</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>100</far></clip></camera>
+        </sensor>
+      </link>
+    </model>
+    <model name="camera_right"><static>true</static><pose>-9 0 1.2 0 0 0</pose>
+      <link name="link"><pose>0 0 0 0 0 0</pose>
+        <sensor name="camera_right_sensor" type="camera"><pose>0 0 0 0 0 -1.5708</pose>
+          <always_on>true</always_on><update_rate>10</update_rate><visualize>true</visualize><topic>camera_right/image_raw</topic>
+          <camera><horizontal_fov>1.396</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>100</far></clip></camera>
+        </sensor>
+      </link>
+    </model>
+    <model name="camera_back"><static>true</static><pose>-9 0 1.2 0 0 0</pose>
+      <link name="link"><pose>0 0 0 0 0 0</pose>
+        <sensor name="camera_back_sensor" type="camera"><pose>0 0 0 0 0 3.1416</pose>
+          <always_on>true</always_on><update_rate>10</update_rate><visualize>true</visualize><topic>camera_back/image_raw</topic>
+          <camera><horizontal_fov>1.396</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>100</far></clip></camera>
+        </sensor>
+      </link>
+    </model>
+    <model name="camera_left"><static>true</static><pose>-9 0 1.2 0 0 0</pose>
+      <link name="link"><pose>0 0 0 0 0 0</pose>
+        <sensor name="camera_left_sensor" type="camera"><pose>0 0 0 0 0 1.5708</pose>
+          <always_on>true</always_on><update_rate>10</update_rate><visualize>true</visualize><topic>camera_left/image_raw</topic>
+          <camera><horizontal_fov>1.396</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>100</far></clip></camera>
+        </sensor>
+      </link>
+    </model>
+    <model name="thermal_camera_stand"><static>true</static><pose>-9 0 1.2 0 0 0</pose>
+      <link name="link"><pose>0 0 0 0 0 0</pose>
+        <sensor name="thermal_camera_stand_sensor" type="camera"><pose>0 0 0 0 0 0</pose>
+          <always_on>true</always_on><update_rate>10</update_rate><visualize>true</visualize><topic>camera_thermal/image_raw</topic>
+          <camera><horizontal_fov>1.396</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>100</far></clip></camera>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

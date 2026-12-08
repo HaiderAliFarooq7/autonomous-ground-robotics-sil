@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Third display</title>
+<style>:root{color-scheme:dark}html,body{margin:0;height:100%;background:#05080b;color:#e6edf3;font:14px system-ui,sans-serif}
+.g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;height:100%;gap:6px;padding:6px;box-sizing:border-box}
+.p{position:relative;background:#000;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}.p img{max-width:100%;max-height:100%;object-fit:contain}
+.p span{position:absolute;left:10px;top:8px;padding:2px 10px;background:rgba(0,0,0,.55);border-radius:99px;font-size:12px}
+.bar{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:4px 8px;color:#8b9aa9;font-size:12px}.bar b{color:#e6edf3}button{background:#171e26;color:#e6edf3;border:1px solid #26313c;border-radius:6px;padding:4px 10px;cursor:pointer}
+@media(max-width:800px){.g{grid-template-columns:1fr;grid-template-rows:1fr 1fr auto}}</style></head><body>
+<div class="g"><div class="p"><span>ROBOT 360° CAMERA</span><img data-live="pano"></div><div class="p"><span>EXTERNAL CAMERA · DETECTION</span><img data-live="overhead"></div>
+<div class="bar"><span>Robot <b id="r">–</b></span><span>People <b id="p">–</b></span><span>Nearest (360) <b id="n">–</b></span><span>Survey <b id="s">–</b></span><button onclick="document.documentElement.requestFullscreen()">Fullscreen</button><a href="/" style="color:#2cc4bd;margin-left:auto">Dashboard</a></div></div>
+<script>function live(){document.querySelectorAll('img[data-live]').forEach(im=>{const n=im.dataset.live;const go=()=>{const t=new Image();t.onload=()=>{im.src=t.src;setTimeout(go,120)};t.onerror=()=>setTimeout(go,800);t.src='/snap/'+n+'.jpg?'+Date.now()};go()})}live();const f=(v,n=2)=>(+v).toFixed(n);async function t(){try{const S=await (await fetch('/state.json')).json();r.textContent=S.robot?f(S.robot.x)+', '+f(S.robot.y):'–';p.textContent=(S.people||[]).map(q=>'P'+q.id+' '+q.state.toLowerCase()).join(' · ')||'none';
+n.textContent=S.kpi&&S.kpi.radar_range>0?f(S.kpi.radar_range,1)+' m':'none';s.textContent=S.survey?S.survey.state:'idle'}catch(e){}setTimeout(t,500)}t()</script></body></html>

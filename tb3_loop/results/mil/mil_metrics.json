@@ -1,0 +1,46 @@
+{
+  "pid": {
+    "controller": "pid",
+    "total_time_s": 15.2,
+    "distance_m": 3.68,
+    "max_speed": 0.257,
+    "mean_speed_moving": 0.243,
+    "rmse_ref_m": 0.146,
+    "max_cross_track_m": 0.086,
+    "mean_cross_track_m": 0.014,
+    "min_clearance_m": 0.225,
+    "collision_steps": 0,
+    "energy": 8.92,
+    "all_legs_success": true,
+    "legs": [
+      {
+        "leg": 0,
+        "success": true,
+        "time_s": 5.9,
+        "goal_error_m": 0.059,
+        "raw_cells": 16,
+        "pruned_waypoints": 3,
+        "reduction_pct": 81.2,
+        "smooth_source": "raw/8",
+        "smooth_collision_free": true,
+        "t_plan_ms": 1.33,
+        "t_prune_ms": 0.06,
+        "t_spline_ms": 1.28
+      },
+      {
+        "leg": 1,
+        "success": true,
+        "time_s": 9.3,
+        "goal_error_m": 0.051,
+        "raw_cells": 23,
+        "pruned_waypoints": 3,
+        "reduction_pct": 87.0,
+        "smooth_source": "raw/4",
+        "smooth_collision_free": true,
+        "t_plan_ms": 2.54,
+        "t_prune_ms": 0.18,
+        "t_spline_ms": 0.89
+      }
+    ]
+  }
+}
